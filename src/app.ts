@@ -1,7 +1,6 @@
 import express from "express";
 import cors from "cors";
-import { toNodeHandler } from "better-auth/node";
-import { auth } from "./lib/auth.js";
+import routes from "./routes/index.js";
 
 const app = express();
 
@@ -13,10 +12,12 @@ app.use(
 );
 
 // Better Auth routes (before express.json)
-app.all("/api/auth/*splat", toNodeHandler(auth));
 
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
+
+app.use("/api", routes);
+
 
 // Health check
 app.get("/", (req, res) => {

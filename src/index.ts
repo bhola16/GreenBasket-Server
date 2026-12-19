@@ -1,6 +1,7 @@
 import "dotenv/config";
 import app from "./app.js";
 import { client } from "./config/db.js";
+import { ensureStoreIndexes } from "./modules/store/store.model.js";
 
 const PORT = process.env.PORT || 5000;
 
@@ -10,8 +11,12 @@ async function startServer() {
 
     console.log("MongoDB connected successfully");
 
+    await ensureStoreIndexes();
+
+    console.log("Store indexes created successfully");
+
     app.listen(PORT, () => {
-      console.log(`Server running on ${PORT}`);
+      console.log(`Server running on port ${PORT}`);
     });
   } catch (error) {
     console.error("Server startup failed:", error);
